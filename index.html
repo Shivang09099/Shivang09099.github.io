@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shivang Mahi Portfolio</title>
+<meta name="description" content="Shivang Mahi, web and frontend developer in Noida. Projects, experience and contact.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a film poster that moves
+   IDEA the red thread from the portrait comes loose: it orbits him, then runs down his career
+   PICTURE cut-out portrait before a pink studio light, thread passing behind the head and across the chest
+   COLOUR plum night, studio pink, thread red, white; gold only for the bead and stars
+   TYPE Archivo variable, its width axis is the motion of every title
+   LAYOUT portrait centred full height, name edge to edge over the chest; the phone is the same poster, narrower */
+:root{color-scheme:dark;--night:#17070f;--pink:#ff86ae;--pale:#ffe2eb;--red:#b00d2c;--plum:#260d18;--dim:#c294a5;--gold:#f0b440}
+*,::before,::after{box-sizing:border-box}
+*{min-width:0}
+html{scroll-behavior:smooth;background:var(--night)}
+body{margin:0;background:var(--night);color:#fff;font:400 17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}
+h2,h3{line-height:1.02;font-weight:850;letter-spacing:-.02em}
+h2{font-size:clamp(40px,7vw,88px);white-space:nowrap}
+h3{font-size:24px;word-spacing:.1em}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.band{padding:clamp(64px,9vw,128px) max(5vw,18px)}
+.in{max-width:1180px;margin:auto}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:8px 22px;border:2px solid currentColor;border-radius:99px;background:none;color:inherit;font:650 16px/1.2 Archivo,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:font-stretch .35s,transform .2s}
+.btn:hover{font-stretch:118%}
+.btn:active{transform:scale(.96)}
+.btn.full{background:#fff;border-color:#fff;color:var(--plum)}
+.btn.dark{background:var(--plum);border-color:var(--plum);color:#fff}
+
+.hero{--pw:min(94vw,max(380px,66svh));--ph:calc(var(--pw)*1.333);position:relative;overflow:clip;padding-bottom:clamp(24px,3.4vw,44px)}
+.hero nav{position:absolute;z-index:6;top:0;left:0;right:0;display:flex;justify-content:center;gap:0 clamp(16px,4vw,52px);padding:12px 18px}
+.hero nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:16px;text-decoration:none}
+.hero nav a:hover{text-decoration:underline}
+.stage{position:relative;height:calc(48px + var(--ph)*.72)}
+.stage>*{position:absolute}
+.glow{inset:0;background:radial-gradient(ellipse 62% 70% at 50% 48%,#8f1238aa,#4d0b2266 52%,transparent 78%)}
+.disc{left:50%;top:calc(48px + var(--ph)*.02);width:calc(var(--pw)*1.02);aspect-ratio:1;margin-left:calc(var(--pw)*-.51);border-radius:50%;background:radial-gradient(circle at 36% 26%,#ffc2d7,#ff86ae 42%,#e8336a 78%,#b00d2c)}
+.stage svg{inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.man{left:50%;top:48px;width:var(--pw);height:var(--ph);margin-left:calc(var(--pw)/-2)}
+.man img{clip-path:inset(0 0 24% 0);width:100%;height:100%;display:block;mask:linear-gradient(#000 56%,transparent 74%),linear-gradient(90deg,transparent,#000 9% 91%,transparent);mask-composite:intersect}
+.kin{display:flex;justify-content:center;white-space:nowrap;line-height:.8;font-weight:850}
+.kin span{flex:none}
+.hero h1{position:relative;z-index:4;font-size:14vw;margin:-.1em 0 0;text-shadow:0 2px 30px #17070f88}
+.foot{position:relative;z-index:4;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 48px;padding:clamp(24px,2.6vw,36px) max(3vw,18px) 0}
+.foot p{max-width:33em}
+.foot b{font-weight:750}
+
+.about p{font-size:clamp(24px,3.5vw,44px);line-height:1.22;font-weight:600;letter-spacing:-.015em;max-width:25em;text-wrap:pretty}
+.about p+p{margin-top:.8em}
+.about span{color:var(--dim);transition:color .35s}
+.about span.lit{color:#fff}
+
+.skills{background:var(--pink);color:var(--plum);padding-bottom:0}
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px 40px}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;list-style:none;padding:0;font-weight:600}
+.key li::before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--c);margin-right:8px;vertical-align:-1px}
+#pit{position:relative;display:flex;flex-wrap:wrap;align-content:flex-start;gap:12px;height:clamp(360px,35vw,430px);margin-top:36px;overflow:clip}
+.pill{flex:none;padding:.5em .85em;border-radius:99px;background:var(--c);color:var(--t);font-size:clamp(19px,2.9vw,36px);font-weight:750;line-height:1.1;white-space:nowrap;user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:grab}
+.pill:active{cursor:grabbing}
+.f{--c:#fff;--t:#260d18}
+.l{--c:#b00d2c;--t:#fff}
+.b{--c:#260d18;--t:#fff}
+.d{--c:#f0b440;--t:#260d18}
+.t{--c:#ffd3e1;--t:#260d18}
+
+.work h2{margin-bottom:clamp(28px,4vw,56px)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);border-radius:22px;overflow:hidden;margin-bottom:28px;transform-origin:50% 0;background:var(--bg);color:var(--fg)}
+.card:last-child{margin-bottom:0}
+.card>div{padding:clamp(26px,4vw,52px);display:flex;flex-direction:column}
+.card h3{font-size:clamp(36px,4.8vw,60px);font-stretch:88%}
+.role{font-weight:700;margin:10px 0 18px}
+.card ul{padding-left:1.1em;margin:14px 0 0}
+.card li{margin-bottom:5px}
+.card .row{margin-top:auto;padding-top:26px}
+.art{display:block;width:100%;height:100%;min-height:300px}
+@media(min-width:900px) and (min-height:660px){
+ .card{position:sticky;top:calc(28px + var(--i)*16px);height:540px}
+}
+.book{animation:lift 5s ease-in-out infinite}
+@keyframes lift{0%,60%,100%{transform:none}75%,85%{transform:translateY(-17px)}}
+.float{animation:float 6s ease-in-out infinite;transform-origin:350px 235px}
+@keyframes float{0%,100%{transform:rotate(-6deg)}50%{transform:translateY(-14px) rotate(2deg)}}
+.star{transform-box:fill-box;transform-origin:center;animation:pop 4s infinite}
+@keyframes pop{0%,12%,100%{transform:none}6%{transform:scale(1.45) rotate(36deg)}}
+.pass{transform-origin:350px 640px;transform:rotate(var(--a));animation:fan 5.5s ease-in-out infinite alternate}
+@keyframes fan{from{transform:rotate(calc(var(--a)*.3))}to{transform:rotate(calc(var(--a)*1.12))}}
+.dust{animation:drift var(--s) linear var(--d) infinite}
+@keyframes drift{from{transform:translateX(-400px)}to{transform:translateX(400px)}}
+.sun{animation:sun 7s ease-in-out infinite alternate}
+@keyframes sun{from{transform:translateY(34px)}to{transform:translateY(-26px)}}
+.off *,.still *{animation-play-state:paused!important}
+
+.path{background:var(--pale);color:var(--plum)}
+.line{position:relative;margin-top:clamp(32px,5vw,64px);padding-left:clamp(56px,14vw,190px)}
+.line>svg{position:absolute;left:0;top:0;width:clamp(40px,11vw,150px);height:100%;overflow:visible}
+.line article{padding-bottom:clamp(40px,5vw,68px);max-width:920px}
+.line article:last-child{padding-bottom:8px}
+.line h3{font-size:clamp(26px,3.6vw,44px);font-stretch:90%}
+.when{font-weight:650;color:#8d0a24;margin:8px 0}
+.cert{font-size:15px;color:#6b4653;overflow-wrap:anywhere}
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:36px}
+.edu h3{font-size:26px;text-wrap:balance}
+.gap{margin-top:clamp(64px,8vw,110px)}
+
+.contact{background:var(--red);overflow:clip}
+.contact p{max-width:34em;margin:20px 0 clamp(32px,5vw,60px)}
+.mail{font-size:6vw;text-decoration:none;line-height:1.15;margin:0 0 clamp(32px,4vw,52px);justify-content:flex-start}
+footer{padding:24px max(5vw,18px)}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+
+@media(max-width:760px){
+ .card{grid-template-columns:minmax(0,1fr)}
+ .card .art{order:-1;height:auto;min-height:0;aspect-ratio:700/470}
+}
+@media(max-width:600px){
+ .hero nav{justify-content:space-between}
+ .hero{--pw:min(100vw,62svh)}
+ .edu{grid-template-columns:minmax(0,1fr)}
+ #pit{height:350px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<header class="hero" id="hero">
+  <nav aria-label="Main"><a href="#about">About</a><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+  <div class="stage" id="stage">
+    <div class="glow"></div>
+    <div class="disc" id="disc"></div>
+    <svg id="back" aria-hidden="true"></svg>
+    <div class="man" id="man"><img src="portrait.webp" width="1086" height="1448" alt="Portrait of Shivang Mahi in a white zip-neck polo"></div>
+    <svg id="front" aria-hidden="true"></svg>
+  </div>
+  <h1 class="kin" data-fit=".95">Shivang Mahi</h1>
+  <div class="foot">
+    <p><b>Web and frontend developer in Noida, India.</b> I build web pages and the Python behind them. I'm looking for an entry-level web or frontend role.</p>
+    <div class="row"><a class="btn full" href="#work">See my projects</a><button class="btn" id="motion" type="button">Pause motion</button></div>
+  </div>
+</header>
+
+<main>
+<section class="band about" id="about"><div class="in">
+  <h2 class="sr">About me</h2>
+  <p>I'm studying for a B.Tech in Computer Science and Engineering, after completing a diploma in the same field.</p>
+  <p>I built ProjectVault, a project showcase for students, on my own. I've also worked on the frontend of two team projects and completed internships in Python and web development.</p>
+  <p>Alongside my studies, I've headed the SSC JE department at Set2Score for more than two years.</p>
+</div></section>
+
+<section class="band skills" id="skills"><div class="in">
+  <div class="top"><h2>Skills</h2>
+    <ul class="key"><li class="f">Frontend</li><li class="l">Languages</li><li class="b">Backend</li><li class="d">Database</li><li class="t">Tools</li></ul></div>
+  <div id="pit"></div>
+</div></section>
+
+<section class="band work" id="work"><div class="in">
+  <h2>Projects</h2>
+  <div>
+  <article class="card" style="--i:0;--bg:#ff86ae;--fg:#260d18">
+    <div><h3>ProjectVault</h3><p class="role">Independent project, full-stack</p>
+      <p>A place for students to upload, manage and show their projects, and to discover what others have made.</p>
+      <ul><li>Search and filters to explore projects</li><li>Project pages, profiles and a personal dashboard</li><li>Likes and star ratings</li><li>Admin review before a project goes public</li></ul>
+      <p class="row"><a class="btn dark" href="https://github.com/Shivang09099/projectVault" target="_blank" rel="noopener">ProjectVault code</a></p></div>
+    <svg class="art" id="vault" viewBox="0 0 700 470" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of shelves of project folders with one floating forward"></svg>
+  </article>
+  <article class="card" style="--i:1;--bg:#b00d2c;--fg:#fff">
+    <div><h3>NGP Connect</h3><p class="role">Team project, frontend developer</p>
+      <p>An event management web app. I contributed to the frontend, and the app is live on PythonAnywhere.</p>
+      <p class="row"><a class="btn full" href="https://ngpconnect.pythonanywhere.com" target="_blank" rel="noopener">Open NGP Connect</a></p></div>
+    <svg class="art" id="events" viewBox="0 0 700 470" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of event passes fanning open"></svg>
+  </article>
+  <article class="card" style="--i:2;--bg:#fff;--fg:#260d18">
+    <div><h3>VasAQ</h3><p class="role">Team project, frontend developer</p>
+      <p>An air quality platform for Indian cities, covering AQI monitoring, pollution sources and forecasts. I built frontend pages in Tailwind CSS for its Flask app.</p>
+      <p class="row"><a class="btn dark" href="https://github.com/Suraj-Gond/VasAQ" target="_blank" rel="noopener">VasAQ code</a></p></div>
+    <svg class="art" id="air" viewBox="0 0 700 470" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration of dust drifting over a city skyline"></svg>
+  </article>
+  </div>
+</div></section>
+
+<section class="band path" id="experience"><div class="in">
+  <h2>Experience</h2>
+  <div class="line" id="line"><svg aria-hidden="true"></svg>
+    <article><h3>Department Head, SSC JE</h3><p class="when">Set2Score, 2+ years, present</p><p>I lead the SSC JE department and oversee how its question bank is organised and reviewed.</p></article>
+    <article><h3>Python Intern</h3><p class="when">JMC Computers, 3 to 30 June 2025</p><p>Completed the Python internship program and contributed to its assigned projects.</p><p class="cert">Certificate no. UBS03062025141</p></article>
+    <article><h3>Web Development Intern</h3><p class="when">Unbound Byte Solution, 4 to 29 November 2024</p><p>Completed the web development program and contributed to its assigned web projects.</p><p class="cert">Certificate no. UBS0411202444</p></article>
+  </div>
+  <h2 class="gap">Education</h2>
+  <div class="edu">
+    <div><h3>B.Tech, Computer Science and Engineering</h3><p class="when">In progress, expected 2029</p><p>Greater Noida Institute of Technology (GNIOT), Greater Noida</p></div>
+    <div><h3>Diploma, Computer Science and Engineering</h3><p class="when">Completed 2026</p><p>New Government Polytechnic (NGP), <span style="white-space:nowrap">Patna-13</span>, Bihar</p></div>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="in">
+  <h2>Get in touch</h2>
+  <p>Hiring for a web or frontend role, or have a question about my work? Send me an email.</p>
+  <a class="mail kin" data-fit=".97" href="mailto:shivangmahi73@gmail.com">shivangmahi73@gmail.com</a>
+  <div class="row"><button class="btn full" id="copy" type="button" aria-live="polite">Copy email address</button><a class="btn" href="https://github.com/Shivang09099" target="_blank" rel="noopener">GitHub profile</a></div>
+</div></section>
+</main>
+<footer><div class="in"><span>Shivang Mahi</span><span>Noida, Uttar Pradesh, India</span></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),all=q=>[...document.querySelectorAll(q)];
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const P='#260d18',R='#b00d2c',K='#ff86ae',L='#ffd3e1',W='#fff',G='#f0b440',T='#ff2f57';
+let still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let seed=73;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+
+/* project artwork */
+const box=(x,y,w,h,f,r=0,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${o}/>`;
+const star=(x,y,r,f,o='')=>`<path ${o} fill="${f}" d="M${[...Array(10)].map((_,i)=>{const a=i*Math.PI/5-Math.PI/2,q=i%2?r*.45:r;return (x+q*Math.cos(a)).toFixed(1)+' '+(y+q*Math.sin(a)).toFixed(1)}).join('L')}Z"/>`;
+let v=box(0,0,700,470,R);
+for(let r=0;r<3;r++){
+  const base=146+r*146;v+=box(0,base-128,700,128,'#8d0a24');
+  for(let x=10;x<690;){
+    const w=20+Math.floor(rnd()*26),h=74+rnd()*34,f=[K,L,W,P,'#d93a5c'][Math.floor(rnd()*5)];
+    v+=`<g ${rnd()>.55?`class="book" style="animation-delay:-${(rnd()*5).toFixed(2)}s"`:''}>${box(x,base-h,w,h,f,2)}${box(x+w-5,base-h,5,h,P,0,'opacity=".16"')}${box(x+5,base-h+13,w-14,5,f===P?K:R)}</g>`;
+    x+=w+4;
+  }
+  v+=box(0,base,700,12,'#d93a5c')+box(0,base+12,700,6,P,0,'opacity=".35"');
+}
+v+=`<g class="float">${box(224,86,280,322,P,12,'opacity=".4"')}${box(208,70,280,322,W,12)}${box(226,88,244,150,K,6)}<circle cx="408" cy="132" r="22" fill="${W}"/><path d="M226 238V204l62-58 54 50 34-28 94 70z" fill="${R}"/><path d="M288 146l54 50-24 42h-30z" fill="${P}" opacity=".35"/>${box(226,260,170,16,P,3)}${box(226,288,226,9,L,3)}${box(226,305,190,9,L,3)}${[0,1,2,3,4].map(i=>star(240+i*31,350,13,G,`class="star" style="animation-delay:${i*.14}s"`)).join('')}</g>`;
+$('vault').innerHTML=v;
+
+$('events').innerHTML=box(0,0,700,470,P)+`<circle cx="350" cy="470" r="330" fill="#4a1026"/>`+[[-27,'#d93a5c'],[-9,K],[9,L],[27,W]].map(([a,f],i)=>{
+  const ink=i?R:W,c=350,y=172;
+  const icon=[`<path d="M${c-13} ${y-22}l36 22-36 22z" fill="${R}"/>`,`<path d="M${c-20} ${y-9}h15l19-15v48l-19-15h-15z" fill="${W}"/>`,`<path d="M${c-20} ${y-14}h40v26h-24l-10 11v-11h-6z" fill="${W}"/>`,star(c,y,26,G)][i];
+  return `<g class="pass" style="--a:${a}deg;animation-delay:-${i*.12}s">${box(c-78,74,172,262,'#000',14,'opacity=".28"')}${box(c-86,66,172,262,f,14)}${box(c-24,82,48,11,P,6)}<circle cx="${c}" cy="${y}" r="42" fill="${ink}"/>${icon}${box(c-62,236,124,13,ink,3)}${box(c-62,259,86,8,ink,3,'opacity=".55"')}<path d="M${c-80} 284H${c+80}" stroke="${P}" stroke-width="3" stroke-dasharray="3 8"/>${[...Array(14)].map((_,k)=>box(c-60+k*8.6,294,k%3?3:5.5,22,P)).join('')}</g>`}).join('');
+
+let sky=`<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ffd3e1"/><stop offset="1" stop-color="#ff86ae"/></linearGradient></defs>${box(0,0,700,470,'url(#sky)')}<circle class="sun" cx="430" cy="170" r="86" fill="#e8336a"/>`;
+[['#f2648f',150,96],['#c8345a',104,84],[P,50,84]].forEach(([f,b,h],d)=>{
+  for(let x=-10;x<700;){
+    const w=40+rnd()*40,t=470-b-rnd()*h-(d?0:24);sky+=box(x,t,w+1,470-t,f);
+    if(d===2)for(let y=t+14;y<456;y+=20)for(let q=x+9;q<x+w-10;q+=15)if(rnd()>.5)sky+=box(q,y,6,10,rnd()>.8?G:K);
+    x+=w;
+  }
+  for(let i=0;i<20;i++){const y=60+rnd()*330,s=14+rnd()*22;sky+=`<circle class="dust" style="--s:${s.toFixed(1)}s;--d:-${(rnd()*s).toFixed(1)}s" cx="350" cy="${y.toFixed(0)}" r="${(2+rnd()*5).toFixed(1)}" fill="${d===2?W:R}" opacity="${d===2?.75:.5}"/>`}
+});
+$('air').innerHTML=sky;
+const artIO=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('off',!e.isIntersecting)));
+all('.art').forEach(e=>artIO.observe(e));
+
+/* titles whose letters stretch */
+const AVG=88;
+const kins=all('.kin').map(el=>{
+  const text=el.textContent;el.setAttribute('aria-label',text);
+  el.innerHTML=[...text].map(c=>`<span aria-hidden="true">${c===' '?'&nbsp;':c}</span>`).join('');
+  const k={el,s:[...el.children],w:[...text].map(()=>AVG),c:[],fit:+el.dataset.fit,on:true};
+  k.io=new IntersectionObserver(es=>{k.on=es[0].isIntersecting});k.io.observe(el);
+  return k;
+});
+const setW=(e,w)=>{e.style.fontStretch=w.toFixed(1)+'%'};
+const fit=()=>kins.forEach(k=>{
+  const big=k.el.tagName==='H1';
+  k.s.forEach(e=>setW(e,AVG));k.el.style.fontSize='100px';
+  const sum=k.s.reduce((t,e)=>t+e.getBoundingClientRect().width,0);
+  const room=big?document.documentElement.clientWidth:k.el.parentNode.clientWidth;
+  k.el.style.fontSize=Math.min(100*room*k.fit/sum,big?Math.max(64,innerHeight*.36):200)+'px';
+  k.c=k.s.map(e=>{const q=e.getBoundingClientRect();return q.left+q.width/2});
+});
+
+/* about: words light up as you read */
+all('.about p').forEach(p=>{p.innerHTML=p.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ')});
+const words=all('.about span');
+
+/* skills: pills that fall and can be thrown */
+$('pit').innerHTML=[['f','Frontend',['HTML','CSS','Tailwind CSS']],['l','Language',['Python','C']],['b','Backend',['Django','Django REST Framework','Flask']],['d','Database',['PostgreSQL']],['t','Tool',['Git','GitHub','Cloudinary','PythonAnywhere','LaTeX']]].flatMap(([c,g,n])=>n.map(s=>`<div class="pill ${c}"><span class="sr">${g}: </span>${s}</div>`)).join('');
+const pit=$('pit'),pills=all('.pill'),M=window.Matter;
+let world=null,drag=null,pitOn=false,walls=[];
+const wall=()=>{
+  const w=pit.clientWidth,h=pit.clientHeight,o={isStatic:true};
+  if(walls.length)M.Composite.remove(world.world,walls);
+  walls=[M.Bodies.rectangle(w/2,h+100,w+800,200,o),M.Bodies.rectangle(-97,h/2,200,h*4,o),M.Bodies.rectangle(w+97,h/2,200,h*4,o),M.Bodies.rectangle(w/2,-160,w+800,200,o)];
+  M.Composite.add(world.world,walls);
+};
+const paint=()=>pills.forEach(p=>{const q=p.b.position;p.style.transform=`translate(${(q.x-p.hw).toFixed(1)}px,${(q.y-p.hh).toFixed(1)}px) rotate(${p.b.angle.toFixed(3)}rad)`});
+const drop=()=>{
+  if(world||!M||still)return;
+  world=M.Engine.create();wall();
+  const at=pills.map(p=>[p.offsetLeft,p.offsetTop,p.offsetWidth,p.offsetHeight]);
+  pills.forEach((p,i)=>{
+    const [x,y,w,h]=at[i],b=M.Bodies.rectangle(x+w/2,y+h/2,w,h,{chamfer:{radius:h/2-1},restitution:.45,friction:.25,frictionAir:.012});
+    M.Body.setAngularVelocity(b,(rnd()-.5)*.09);M.Body.setVelocity(b,{x:(rnd()-.5)*5,y:-rnd()*3});
+    p.style.cssText='position:absolute;left:0;top:0;will-change:transform';p.b=b;p.hw=w/2;p.hh=h/2;
+    M.Composite.add(world.world,b);
+    p.onpointerdown=e=>{if(still)return;const r=pit.getBoundingClientRect();p.setPointerCapture(e.pointerId);drag={b,x:e.clientX-r.left,y:e.clientY-r.top,ox:e.clientX-r.left-b.position.x,oy:e.clientY-r.top-b.position.y}};
+    p.onpointermove=e=>{if(drag&&drag.b===b){const r=pit.getBoundingClientRect();drag.x=clamp(e.clientX-r.left,0,r.width);drag.y=clamp(e.clientY-r.top,0,r.height)}};
+    p.onpointerup=p.onpointercancel=()=>{drag=null};
+  });
+  paint();
+};
+const step=dt=>{
+  for(let n=clamp(Math.round(dt/16.7),1,3);n--;){
+    if(drag)M.Body.setVelocity(drag.b,{x:clamp((drag.x-drag.ox-drag.b.position.x)*.28,-32,32),y:clamp((drag.y-drag.oy-drag.b.position.y)*.28,-32,32)});
+    pills.forEach(p=>{const g=p.b.angle;if(Math.abs(g)>.3)M.Body.setAngularVelocity(p.b,p.b.angularVelocity*.9-g*.02)});
+    M.Engine.update(world,1000/60);
+  }
+  paint();
+};
+const pitIO=new IntersectionObserver(es=>{pitOn=es[0].isIntersecting;if(es[0].intersectionRatio>.35)drop()},{threshold:[0,.4]});
+pitIO.observe(pit);
+
+/* hero: the thread in orbit, back half behind the portrait */
+const defs='<defs><radialGradient id="gold" cx=".35" cy=".3"><stop stop-color="#fff0c4"/><stop offset=".5" stop-color="#f0b440"/><stop offset="1" stop-color="#8f5a0c"/></radialGradient></defs>';
+for(const id of ['back','front'])$(id).innerHTML=(id==='back'?defs:'')+[0,1,2].map(i=>`<path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="${[T,'#c4123a','#ff7d98'][i]}" stroke-width="${[7,5,2.5][i]}"/>`).join('')+'<circle fill="url(#gold)"/>';
+const strands=['back','front'].map(id=>[...$(id).querySelectorAll('path')]),beads=['back','front'].map(id=>$(id).querySelector('circle'));
+let geo={},mx=0,my=0,sx=0,sy=0,px=-9999,py=-9999,heroOn=true;
+const born=performance.now();
+const size=()=>{const m=$('man');geo={w:$('stage').clientWidth,pw:m.offsetWidth,ph:m.offsetHeight}};
+const orbit=t=>{
+  const {w,pw,ph}=geo,cx=w/2+sx*10,cy=48+ph*.5+sy*6,rx=Math.min(w*.47,pw*.98),ry=pw*.21,tilt=-.17+sx*.05,grow=still?1:clamp((t-born-250)/1700),end=(1-(1-grow)**3)*Math.PI*2;
+  const at=(q,i)=>{const wob=Math.sin(q*3+t*.0011+i*1.9)*pw*.017+Math.sin(q*7-t*.0016+i)*pw*.006,X=Math.cos(q)*(rx+wob*(i+1)*.7),Y=Math.sin(q)*(ry+wob)+wob*.8;return [cx+X*Math.cos(tilt)-Y*Math.sin(tilt),cy+X*Math.sin(tilt)+Y*Math.cos(tilt)]};
+  const N=120;
+  for(let i=0;i<3;i++){
+    const d=['',''];let last=-1;
+    for(let n=0;n<=N;n++){
+      const q=n/N*Math.PI*2;if(q>end+1e-6)break;
+      const side=n<N/2?1:0,p=at(q,i).map(z=>z.toFixed(1)).join(' ');
+      if(side!==last){if(last>=0)d[last]+='L'+p;d[side]+='M'+p}else d[side]+='L'+p;
+      last=side;
+    }
+    strands[0][i].setAttribute('d',d[0]||'M0 0');strands[1][i].setAttribute('d',d[1]||'M0 0');
+  }
+  const q=still?1.02:(grow<1?end:(t-born-1950)*.00055)%(Math.PI*2),f=Math.sin(q)>0?1:0,[bx,by]=at(q,0);
+  beads.forEach((b,i)=>{b.setAttribute('cx',bx);b.setAttribute('cy',by);b.setAttribute('r',i===f?pw*.027*(1+.3*Math.sin(q)):0)});
+};
+
+/* experience: the thread is pulled down by scrolling */
+const line=$('line'),ls=line.querySelector('svg');let lp=null,len=0,shown=0;
+const weave=()=>{
+  const w=ls.clientWidth,h=line.clientHeight,x=i=>i%2?w*.3:w*.68;
+  const nodes=[...line.querySelectorAll('article')].map((e,i)=>[x(i),e.offsetTop+20]);nodes.push([x(3),h]);
+  let d=`M${nodes[0]}`;
+  for(let i=1;i<nodes.length;i++){const [a,b]=nodes[i-1],[c,e]=nodes[i],m=(e-b)*.5,s=i%2?w*.4:-w*.4;d+=`C${a+s} ${b+m} ${c-s} ${e-m} ${c} ${e}`}
+  ls.innerHTML=`<path d="${d}" fill="none" stroke="#f3b6c9" stroke-width="4" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${R}" stroke-width="7" stroke-linecap="round"/>${nodes.slice(0,3).map(([a,b])=>`<circle cx="${a}" cy="${b}" r="9" fill="#ffe2eb" stroke="${R}" stroke-width="5"/>`).join('')}<circle r="14" fill="url(#gold)"/>`;
+  lp=ls.querySelectorAll('path')[1];len=lp.getTotalLength();lp.style.strokeDasharray=len;
+};
+
+/* everything tied to scroll */
+const cards=all('.card'),heads=all('h2:not(.sr)'),wide=matchMedia('(min-width:900px) and (min-height:660px)');
+const scrolled=()=>{
+  const H=innerHeight;
+  heads.forEach(h=>setW(h,still?100:64+46*clamp((H-h.getBoundingClientRect().top)/(H*.62))));
+  const b=$('about').getBoundingClientRect();
+  if(still||b.top<H&&b.bottom>0){const n=still?1e9:clamp((H*.82-b.top)/(b.height*.9))*words.length;words.forEach((w,i)=>w.classList.toggle('lit',i<n))}
+  const tops=cards.map(c=>c.getBoundingClientRect().top);
+  cards.forEach((c,i)=>{const s=i<2&&wide.matches&&!still?1-.06*clamp(1-(tops[i+1]-tops[i])/540):1;c.style.transform=s<1?`scale(${s.toFixed(4)})`:''});
+  const r=line.getBoundingClientRect(),goal=still?1:clamp((H*.62-r.top)/r.height);
+  shown+=(goal-shown)*(still?1:.12);
+  if(lp){lp.style.strokeDashoffset=len*(1-shown);const q=lp.getPointAtLength(len*shown),c=ls.lastElementChild;c.setAttribute('cx',q.x);c.setAttribute('cy',q.y)}
+};
+
+/* one loop drives it all */
+let prev=0,raf=0;
+const draw=t=>{
+  const dt=t-prev;prev=t;
+  sx+=(mx-sx)*.06;sy+=(my-sy)*.06;if(still)sx=sy=0;
+  if(heroOn){
+    const y=still?0:Math.min(scrollY,900);
+    $('disc').style.transform=`translate(${sx*-16}px,${sy*-10+y*.16}px) scale(${still?1:1+Math.sin(t*.0008)*.012})`;
+    $('man').style.transform=`translate(${sx*9}px,${sy*5}px)`;
+    const up=still?0:(1-clamp((t-born)/1300))**4;$('man').firstElementChild.style.transform=up?`translateY(${up*16}%) scale(${1+up*.06})`:'';
+    orbit(t);
+  }
+  kins.forEach(k=>{
+    if(!k.on&&!still)return;
+    const r=k.el.getBoundingClientRect(),near=!still&&py>r.top-140&&py<r.bottom+140,f=parseFloat(k.el.style.fontSize);
+    const g=k.s.map((_,i)=>still?AVG:near?68+57*Math.exp(-(((px-k.c[i])/(f*.95))**2)):AVG+17*Math.sin(t*.0013-i*.62));
+    const off=AVG-g.reduce((p,q)=>p+q,0)/g.length;
+    g.forEach((q,i)=>{k.w[i]+=(clamp(q+off,62,125)-k.w[i])*(still?1:.11);setW(k.s[i],k.w[i])});
+  });
+  scrolled();
+  if(world&&pitOn&&!still)step(dt);
+};
+const loop=t=>{draw(t);if(!still)raf=requestAnimationFrame(loop)};
+addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1;px=e.clientX;py=e.clientY},{passive:true});
+document.documentElement.addEventListener('pointerleave',()=>{mx=my=0;py=-9999});
+const heroIO=new IntersectionObserver(es=>{heroOn=es[0].isIntersecting});heroIO.observe($('hero'));
+const layout=()=>{
+  size();fit();weave();
+  if(world){wall();pills.forEach(p=>{p.hw=p.offsetWidth/2;p.hh=p.offsetHeight/2;M.Body.setPosition(p.b,{x:clamp(p.b.position.x,p.hw,Math.max(p.hw,pit.clientWidth-p.hw)),y:clamp(p.b.position.y,p.hh,pit.clientHeight-p.hh)})});paint()}
+  if(still)draw(performance.now());
+};
+let lastW=innerWidth;
+addEventListener('resize',()=>{if(innerWidth!==lastW){lastW=innerWidth;layout()}});
+const label=()=>{document.body.classList.toggle('still',still);$('motion').textContent=still?'Play motion':'Pause motion'};
+$('motion').addEventListener('click',()=>{still=!still;label();cancelAnimationFrame(raf);prev=performance.now();raf=requestAnimationFrame(loop)});
+label();layout();raf=requestAnimationFrame(loop);
+document.fonts.load('850 100px Archivo').then(()=>document.fonts.ready).then(layout).catch(()=>{});
+
+$('copy').addEventListener('click',async ev=>{
+  const b=ev.currentTarget;
+  try{await navigator.clipboard.writeText('shivangmahi73@gmail.com');b.textContent='Email address copied'}
+  catch{b.textContent='Select the address above to copy'}
+  setTimeout(()=>{b.textContent='Copy email address'},2500);
+});
+}
+</script>
+</body>
+</html>
