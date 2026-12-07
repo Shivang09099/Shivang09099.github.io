@@ -125,7 +125,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24p
  .hero nav{justify-content:space-between}
  .hero{--pw:min(100vw,62svh)}
  .edu{grid-template-columns:minmax(0,1fr)}
- #pit{height:350px}
+ #pit{height:440px}
 }
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
@@ -278,7 +278,7 @@ all('.about p').forEach(p=>{p.innerHTML=p.textContent.split(' ').map(w=>`<span>$
 const words=all('.about span');
 
 /* skills: pills that fall and can be thrown */
-$('pit').innerHTML=[['f','Frontend',['HTML','CSS','Tailwind CSS']],['l','Language',['Python','C']],['b','Backend',['Django','Django REST Framework','Flask']],['d','Database',['PostgreSQL']],['t','Tool',['Git','GitHub','Cloudinary','PythonAnywhere','LaTeX']]].flatMap(([c,g,n])=>n.map(s=>`<div class="pill ${c}"><span class="sr">${g}: </span>${s}</div>`)).join('');
+$('pit').innerHTML=[['f','Frontend',['HTML','CSS','Tailwind CSS']],['l','Language',['Python','C']],['b','Backend',['FastAPI','Django','Django REST Framework','Flask']],['d','Database',['SQLite','PostgreSQL']],['t','Tool',['Git','GitHub','Cloudinary','PythonAnywhere','LaTeX']]].flatMap(([c,g,n])=>n.map(s=>`<div class="pill ${c}"><span class="sr">${g}: </span>${s}</div>`)).join('');
 const pit=$('pit'),pills=all('.pill'),M=window.Matter;
 let world=null,drag=null,pitOn=false,walls=[];
 const wall=()=>{
